@@ -4,67 +4,67 @@
 
 <h1 align="center">FrankenHub</h1>
 
-Use a spare jailbroken iPhone or iPad as an Apple Home hub. The goal is to control accessories from the Home app over cellular data, without opening a router port or connecting the controlling phone to a VPN.
+Got a spare jailbroken iPhone or iPad lying around? FrankenHub turns it into an Apple Home hub, so you can control your accessories from the Home app over cellular. No port forwarding, no VPN.
 
-**Experimental alpha.** An earlier build controlled lights over cellular using one arm64e iPhone on iOS 17.4.1 with a rootless jailbreak. These packages have passed build and archive checks only. The Settings pane, removal workflow, rootful layout, iPads and other OS versions still need device tests. An OS update can break the tweak.
+> **This is an early alpha.** An earlier build controlled lights over cellular on one arm64e iPhone running iOS 17.4.1 with a rootless jailbreak. These packages still need device testing, including the Settings pane and removal. An iOS update could break the tweak.
 
-## Before you enable it
+## Before you turn it on
 
-- Use a device you trust with the home owner's Apple Account and Home data. Leave it on power and connected to the home network. After a full restart, restore the jailbreak and tweak loading before relying on remote control.
-- **Enabling can modify multiple homes.** FrankenHub looks for homes you own with no other detected hub. There is no home picker. It writes linked hub and Apple TV records to Home data synced through iCloud. Other members can see the chosen name. An Apple TV setup prompt or tile may appear.
-- Apple's private interfaces can change. A failed write or cleanup may leave an unresponsive hub in Home. Try a test home first. Avoid using this for critical automations. Keep another way to operate the accessories.
-- Use only one hub tweak on a device. Other tweaks for the same device may use the same record identifiers.
+- **It touches every home you own that doesn't already have a hub.** There's no picker. It adds hub and Apple TV records that sync through iCloud, so everyone in those homes sees the hub's name, and you might get an Apple TV setup prompt or tile.
+- **It runs on Apple's private APIs**, which can change at any time. If something goes wrong you could end up with a dead hub in Home, so try it on a test home first, don't rely on it for anything critical, and keep another way to control your accessories.
+- **The device stays signed in to the owner's Apple Account**, so use one you trust. Keep it plugged in and on your home network. If it reboots, re-jailbreak it before counting on remote access.
+- **One hub tweak per device.** Others may use the same record IDs and clash.
 
-## Install and check
+## Install
 
-The packages target iOS or iPadOS 16.2 and later. This number is a **build target**, not a list of working versions. You need PreferenceLoader and a jailbreak that loads tweaks into the Home service (`homed`). Choose the package suffix for your jailbreak layout. Both builds contain arm64 and arm64e code.
+You'll need iOS or iPadOS 16.2+ (that's the build target, not a guarantee it works there), PreferenceLoader, and a jailbreak that loads tweaks into `homed`. Both packages include arm64 and arm64e. Open **Releases** and grab the package for your jailbreak layout.
 
-| Jailbreak layout | Package suffix | Settings directory |
+| Jailbreak | Package | Settings folder |
 | --- | --- | --- |
 | Rootless | `_iphoneos-arm64.deb` | `/var/jb/etc/frankenhub` |
 | Rootful | `_iphoneos-arm.deb` | `/etc/frankenhub` |
 
-1. On the spare device, sign in as the owner. Open Home and verify that the accessories respond locally.
-2. Install the matching package with your package manager and reopen Settings. **FrankenHub starts off.**
-3. Open **Settings → FrankenHub**. Tap the displayed name to change it if desired. Turn on **Enabled** and review the confirmation. The default name is FrankenHub.
-4. Restart `homed` after saving, then open Home. Settings changes take effect at the next service launch. The package does not restart the service for you.
-5. On another device, check **Home → Home Settings → Home Hubs & Bridges**. If prompted to add yourself to the Apple TV, decline. Once the hub shows as connected, turn off Wi-Fi and any VPN on that second device, switch a light, and verify that it physically responds.
+1. Sign in on the spare device as the home owner and make sure your accessories work in Home locally.
+2. Install the package and reopen Settings. FrankenHub starts **off**.
+3. In **Settings → FrankenHub**, rename the hub if you like (it's "FrankenHub" by default) and turn on **Enabled**.
+4. Restart `homed`. Changes only kick in when it starts, and the package won't restart it for you.
+5. On another device, check **Home → Home Settings → Home Hubs & Bridges**. If it asks you to add yourself to the Apple TV, say no. Once the hub shows as connected, turn off Wi-Fi and VPN, flip a light, and make sure it actually changes.
 
-On a setup with a root shell and the foreground launchd domain, restart the service with
+To restart `homed` from a root shell:
 
 ```sh
 killall homed
 launchctl kickstart user/foreground/com.apple.homed
 ```
 
-If that domain is unavailable, use your jailbreak's userspace restart and verify that tweak loading is active.
+If the foreground launchd domain isn't available, do a userspace reboot from your jailbreak and make sure tweaks are loading again.
 
-## Disable or uninstall
+## Removing it
 
-**Turning off Enabled stops the tweak on the next service launch. The iCloud entry remains.** To remove it, do the following while the device is still signed in and the package is installed.
+Turning off **Enabled** only stops the tweak, and uninstalling only deletes local settings. Either way, the hub stays in iCloud. To actually get rid of it, keep the device signed in and the package installed, then:
 
-1. Choose **Settings → FrankenHub → Remove Hub from Home** and confirm. This selects cleanup for this device across the homes you own, including homes that now have another hub.
-2. Restart `homed`, open Home and allow time for iCloud to sync. Check each affected home from a second device. The removal button requests cleanup and cannot verify that iCloud accepted it.
-3. Only after the entry disappears, tap **Finish Removal**. Uninstall the package and restart `homed`. Uninstalling alone removes local settings and cannot clean up the cloud records.
+1. Tap **Settings → FrankenHub → Remove Hub from Home**. This queues removal of this device's hub from all your homes, even ones that have another hub now.
+2. Restart `homed` and give iCloud time to sync. Check from another device that the hub is gone from each home, since the button can't tell whether iCloud accepted the change.
+3. Once it's gone, tap **Finish Removal**, uninstall, and restart `homed`.
 
-If Home keeps crashing, create an empty file named `disable` in the settings directory above and restart the service. This skips all FrankenHub changes, including cleanup. Remove the file before retrying cleanup. If you already uninstalled, reinstall on the same device and account to try removal again.
+If Home keeps crashing, drop an empty file named `disable` in the settings folder and restart `homed`. FrankenHub will sit everything out, cleanup included, so delete the file before trying removal again. Already uninstalled? Reinstall on the same device and account and start over.
 
-## Implementation and privacy
+## Under the hood
 
-The [tweak](src/FrankenHub.m) loads only in `homed`. It changes local hub capability reports and presents an Apple TV when constructing hub capabilities. Apple's Home service handles communication. The [home selection rules](src/Policy.h) skip non-owner homes and avoid adding a hub when another one is detected. Cleanup matches the resident and accessory IDs derived from the home and this device. It cannot distinguish records written by another tweak with those same IDs.
+The [tweak](src/FrankenHub.m) only loads in `homed`. It adjusts the hub capabilities the device reports and presents an Apple TV while they're built, and Apple's Home service does the actual talking. The [selection rules](src/Policy.h) skip homes you don't own and homes that already have a hub. Cleanup matches records by IDs derived from the home and the device, so it can't tell its own records apart from another tweak using the same IDs.
 
-The [Settings pane](prefs/Controller.m) saves only `Mode` and `HubName` in `Settings.plist`. Missing or unknown modes default to off. Diagnostic messages use the system log and omit home names, device names, record IDs and exception details. The project includes no analytics. Keep Home databases, account details, unredacted logs and screenshots of your home out of issue reports.
+The [Settings pane](prefs/Controller.m) saves only `Mode` and `HubName` to `Settings.plist`, and anything missing or unrecognized means off. Logs leave out home names, device names, record IDs and exception details, and there are no analytics. Please keep Home databases, account details, raw logs and screenshots of your home out of issues.
 
-## Build on Linux
+## Building
 
-Use Bash, a host C compiler, Python 3, GNU core utilities, dpkg-deb, and Theos with its Linux iPhone toolchain, vendor headers and an SDK containing the private Preferences framework. The [build script](build.sh) defaults to Theos under `$HOME/theos` and the iPhoneOS 26.5 SDK. Set `THEOS`, `SDKROOT`, `THEOS_BIN` or `CLANG` to override those paths.
+You can build on Linux with Bash, a C compiler, Python 3, GNU coreutils, dpkg-deb, and Theos with its Linux iPhone toolchain, vendor headers and an SDK that has the private Preferences framework. [build.sh](build.sh) assumes `$HOME/theos` and the iPhoneOS 26.5 SDK; override with `THEOS`, `SDKROOT`, `THEOS_BIN` or `CLANG`.
 
 ```sh
 ./build.sh
 ```
 
-The script runs the [home selection tests](tests/policy.c), compiles both layouts and [checks the packages](tests/packages.py). It puts the two Debian packages in `build/`. No phone or Apple Account is required to build. Test enablement, renaming, remote control and full removal on a spare device before using a new build in a real home.
+It runs the [selection tests](tests/policy.c), builds both packages, [checks them](tests/packages.py) and drops them in `build/`. No phone or Apple Account needed. Before using a new build in a real home, give it a full run on a spare device: enable, rename, remote control and removal.
 
 ## Credits
 
-FrankenHub is an iOS port of [HomeRoost](https://github.com/phuanh004/homeroost) by Anh Pham. See the [Apache 2.0 license](LICENSE) and [attribution and changes](NOTICE). This is an independent project with no affiliation with Apple.
+FrankenHub is an iOS port of [HomeRoost](https://github.com/phuanh004/homeroost) by Anh Pham. It's licensed under [Apache 2.0](LICENSE), with attribution and changes in [NOTICE](NOTICE). Not affiliated with Apple.
