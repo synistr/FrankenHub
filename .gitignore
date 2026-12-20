@@ -1,0 +1,10 @@
+/build/
+/dist/
+*.deb
+*.log
+*.dylib
+*.dSYM/
+*.xcuserstate
+.DS_Store
+__pycache__/
+Settings.plist

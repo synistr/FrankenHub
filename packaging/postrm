@@ -1,0 +1,10 @@
+#!@PREFIX@/bin/sh
+set -eu
+case "$1" in
+    remove|purge)
+        dir=@PREFIX@/etc/frankenhub
+        [ ! -L "$dir" ] || exit 1
+        rm -f "$dir/Settings.plist" "$dir/disable"
+        rmdir "$dir" 2>/dev/null || true
+        ;;
+esac

@@ -1,0 +1,8 @@
+#!@PREFIX@/bin/sh
+set -eu
+[ "$1" = configure ] || exit 0
+dir=@PREFIX@/etc/frankenhub
+[ ! -L "$dir" ] || exit 1
+mkdir -p "$dir"
+chmod 0700 "$dir"
+chown mobile:mobile "$dir"

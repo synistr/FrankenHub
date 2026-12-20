@@ -1,0 +1,10 @@
+Package: org.frankenhub.tweak
+Name: FrankenHub
+Version: 0.1.0~alpha1
+Architecture: @ARCH@
+Maintainer: FrankenHub Contributors
+Section: Tweaks
+Depends: firmware (>= 16.2), preferenceloader
+Description: Experimental Apple Home hub for a jailbroken iPhone or iPad.
+ Off by default. Enabling writes Apple TV and hub records to iCloud.
+ Remove the hub in Settings before uninstalling.

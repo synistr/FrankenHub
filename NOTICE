@@ -1,0 +1,21 @@
+HomeRoost
+Copyright 2026 Anh Pham
+
+HomeRoost is an independent macOS implementation of an idea first shown by
+"HomeKit Remote Hub Enabler" (net.limneos.homekithub), an iOS tweak by
+Elias Limneos. This repository contains none of that package's files.
+
+Third-party assets:
+- Tabler Icons (https://github.com/tabler/tabler-icons)
+  Copyright (c) 2020-2025 Paweł Kuna
+  Licensed under the MIT License (icons bundled under mac-app/Assets/Icons*
+  and Contents/Resources/IconsPNG/).
+
+FrankenHub
+Based on HomeRoost, https://github.com/phuanh004/homeroost
+Source revision 24dc284088ecd0277e07b35f03f8196f993390db
+
+Changes for iOS and iPadOS include loading only in homed, handling the older
+resident manager, an opt-in Settings pane, owner and existing-hub checks,
+separate record removal, reduced logging and Debian packages for two layouts.
+The macOS app and its Tabler icons are not distributed with FrankenHub.
