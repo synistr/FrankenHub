@@ -1,0 +1,35 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tintColor": "#9242D1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Details",
+      "views": [
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Use a spare jailbroken iPhone or iPad as an Apple Home hub for remote access without a VPN. Keep it powered, connected to your home network and signed in as the home owner.\n\n**Experimental.** The build targets iOS and iPadOS 16.2 or later. Compatibility varies."
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Before enabling"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "FrankenHub starts off. Enabling it in Settings can add hub and Apple TV records to iCloud for every home you own without another detected hub. Restart the Home service after saving.\n\n**Before uninstalling**, use Remove Hub from Home in Settings. Verify removal on another device. Switching the tweak off leaves the records in iCloud."
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Setup and removal guide",
+          "action": "https://github.com/@REPO@#install"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Release notes · @TAG@",
+          "action": "https://github.com/@REPO@/releases/tag/@TAG@"
+        }
+      ]
+    }
+  ]
+}

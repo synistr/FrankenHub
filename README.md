@@ -4,6 +4,12 @@
 
 <h1 align="center">FrankenHub</h1>
 
+<p align="center">
+  <strong><a href="https://synistr.github.io/FrankenHub/">Add to Sileo</a></strong>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/synistr/FrankenHub/releases">Download packages</a>
+</p>
+
 Got a spare jailbroken iPhone or iPad lying around? FrankenHub turns it into an Apple Home hub, so you can control your accessories from the Home app over cellular. No port forwarding, no VPN.
 
 > **This is an early alpha.** Tested on an iPhone XS running iOS 17.4.1 with a rootless jailbreak.
@@ -16,7 +22,11 @@ Got a spare jailbroken iPhone or iPad lying around? FrankenHub turns it into an 
 
 ## Install
 
-You'll need iOS or iPadOS 16.2+ (that's the build target, not a guarantee it works there), PreferenceLoader, and a jailbreak that loads tweaks into `homed`. Both packages include arm64 and arm64e. Open **Releases** and grab the package for your jailbreak layout.
+You'll need iOS or iPadOS 16.2+ (that's the build target, not a guarantee it works there), PreferenceLoader, and a jailbreak that loads tweaks into `homed`. Both packages include arm64 and arm64e.
+
+**[Add FrankenHub to Sileo](https://synistr.github.io/FrankenHub/)** on the spare device, or paste `https://synistr.github.io/FrankenHub/` into **Sileo → Sources → +**. Confirm the source and search for **FrankenHub**. Sileo picks the package for your jailbreak and shows updates, including prereleases.
+
+For a manual install, download the matching package from [Releases](https://github.com/synistr/FrankenHub/releases), then open **Files → Share → Sileo**.
 
 | Jailbreak | Package | Settings folder |
 | --- | --- | --- |
@@ -24,7 +34,7 @@ You'll need iOS or iPadOS 16.2+ (that's the build target, not a guarantee it wor
 | Rootful | `_iphoneos-arm.deb` | `/etc/frankenhub` |
 
 1. Sign in on the spare device as the home owner and make sure your accessories work in Home locally.
-2. Install the package and reopen Settings. FrankenHub starts **off**.
+2. Tap **Get → Queue → Confirm** in Sileo and reopen Settings. FrankenHub starts **off**.
 3. In **Settings → FrankenHub**, rename the hub if you like (it's "FrankenHub" by default) and turn on **Enabled**.
 4. Restart `homed`. Changes only kick in when it starts, and the package won't restart it for you.
 5. On another device, check **Home → Home Settings → Home Hubs & Bridges**. If it asks you to add yourself to the Apple TV, say no. Once the hub shows as connected, turn off Wi-Fi and VPN, flip a light, and make sure it actually changes.

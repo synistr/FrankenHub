@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f4">
+  <title>FrankenHub · Sileo repository</title>
+  <meta name="description" content="Give a spare jailbroken iPhone or iPad a second life as an Apple Home hub. Add FrankenHub to Sileo for installs and updates.">
+  <meta property="og:image" content="@SOURCE@CydiaIcon.png">
+  <link rel="icon" href="CydiaIcon.png">
+  <style>
+    :root {
+      --paper: #faf9f4;
+      --ink: #211629;
+      --muted: #5d5564;
+      --purple: #6b20a8;
+      --line: #dbd7dc;
+      --lime: #affc2e;
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-text-size-adjust: 100%;
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, p { margin: 0 }
+    body { max-width: 1160px; padding: 0 42px; margin: auto }
+    a { color: inherit; text-underline-offset: .21em }
+    button { font: inherit; cursor: pointer; color: inherit }
+    svg { display: block; flex-shrink: 0 }
+    a:focus-visible, button:focus-visible { outline: 3px solid #9950d8; outline-offset: 5px }
+    header, nav, nav a, .brand, .actions, .add, #copy, .version, footer {
+      display: flex; align-items: center;
+    }
+    header, footer { justify-content: space-between }
+    header { height: 91px; border-bottom: 1px solid var(--line) }
+    .brand { gap: 9px; font-size: 24px; font-weight: 850; letter-spacing: -.055em }
+    .brand svg { width: 32px; height: 36px }
+    nav { gap: 30px }
+    nav a, .version, .add { text-decoration: none }
+    nav a { gap: 7px; padding: 10px 0; font-size: 15px; font-weight: 600 }
+    nav a:hover, footer a:hover, .version:hover { color: var(--purple) }
+    main {
+      display: grid; align-items: center; grid-template-columns: 56% 44%;
+      padding-block: clamp(46px, 8.5vh, 105px);
+    }
+    .version {
+      width: fit-content; gap: 10px; font: bold 13px ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+    .version span { padding: 5px 10px; border-radius: 6px; background: #eadefa; color: #59138c }
+    .version small { text-transform: uppercase; letter-spacing: .095em; color: var(--muted); font-size: 11px }
+    h1 { margin: 25px 0 24px; font-size: clamp(44px, 5.85vw, 71px); font-weight: 820;
+      letter-spacing: -.067em; line-height: 1.03; text-wrap: balance }
+    h1 span { color: var(--purple); position: relative; white-space: nowrap }
+    h1 svg { position: absolute; width: 102%; height: .23em; bottom: -.115em; left: -1%; z-index: -1 }
+    .lead { max-width: 470px; color: var(--muted); font-size: clamp(17px, 1.7vw, 20px);
+      line-height: 1.48; letter-spacing: -.016em; text-wrap: pretty }
+    .actions { margin: 32px 0 16px; gap: 12px }
+    .add, #copy {
+      border: 2px solid var(--ink); border-radius: 14px; justify-content: center;
+      padding: 0 23px; height: 56px; gap: 10px; line-height: 1.15; font-weight: 700;
+      font-size: 17px; letter-spacing: -.015em; box-shadow: 0 3px var(--ink);
+    }
+    .add { background: var(--lime) }
+    #copy { background: white; min-width: 170px }
+    .add:hover { background: #c1ff5b }
+    #copy:hover { background: #f2eafa }
+    .add:active, #copy:active { transform: translateY(3px); box-shadow: none }
+    #source { display: inline-block; font: 14px ui-monospace, "SFMono-Regular", Consolas, monospace;
+      color: var(--muted); user-select: all; -webkit-user-select: all; max-width: 100%; overflow-wrap: anywhere }
+    #help { font-size: 14px; color: var(--purple) }
+    .art { position: relative; width: 100%; max-width: 475px; aspect-ratio: 1; justify-self: center }
+    .art svg, .art img { position: absolute; inset: 0; width: 100%; height: 100% }
+    .art img { width: 84%; height: 84%; top: 5%; left: 8%; transform: rotate(4deg) }
+    .info { border-top: 1px solid var(--line); padding-block: 34px 40px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7% }
+    .note { display: flex; gap: 16px }
+    .note svg { color: var(--purple); margin-top: 2px }
+    h2 { font-size: 19px; line-height: 1.35; letter-spacing: -.03em; margin-bottom: 6px }
+    .note p { color: var(--muted); font-size: 16px; line-height: 1.5; text-wrap: pretty }
+    .note a { color: var(--purple); font-weight: 600 }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 22px 0 28px;
+      gap: 14px; font-size: 14px }
+    @media (max-width: 900px) {
+      body { padding-inline: 28px }
+      .add, #copy { padding-inline: 15px; font-size: 16px; gap: 7px }
+      #copy { min-width: 148px }
+      .info { gap: 32px }
+    }
+    @media (max-width: 740px) {
+      body { max-width: 540px; padding-inline: 21px }
+      header { height: 67px }
+      .brand { font-size: 21px; gap: 5px }
+      .brand svg { height: 29px; width: 26px }
+      nav { gap: 18px }
+      nav a { font-size: 14px; gap: 4px }
+      nav .github span { display: none }
+      main { grid-template-columns: 1fr; text-align: center; padding: 14px 0 36px }
+      .art { grid-row: 1; width: min(60vw, 29vh, 250px) }
+      .version { margin: 3px auto 0; font-size: 12px }
+      h1 { font-size: clamp(34px, 10.1vw, 53px); margin: 16px 0 }
+      .lead { font-size: 17px; margin: auto; line-height: 1.45; text-wrap: balance }
+      .actions { justify-content: center; margin: 23px 0 15px; gap: 10px }
+      .add, #copy { font-size: clamp(14px, 4vw, 17px); padding: 0 4px; height: 52px; flex: 1; gap: 6px }
+      #copy { min-width: 0 }
+      #source { font-size: clamp(11px, 3.2vw, 14px) }
+      .info { grid-template-columns: 1fr; gap: 25px; padding: 27px 0 }
+      .note { gap: 12px }
+      .note p { font-size: 15px }
+      footer { flex-direction: column; gap: 7px; text-align: center }
+    }
+    @media (max-width: 370px) {
+      body { padding-inline: 16px }
+      .brand { font-size: 19px }
+      nav { gap: 12px }
+      nav a { white-space: nowrap; font-size: 13px }
+      footer { font-size: 13px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 34 38" aria-hidden="true">
+        <path d="M17 3 3 21h11l-2 14 19-22H19L26 3Z" fill="#affc2e" stroke="#211629" stroke-width="3.3" stroke-linejoin="round"/>
+      </svg>
+      FrankenHub
+    </div>
+    <nav aria-label="Project">
+      <a href="https://github.com/@REPO@#install">Setup guide
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a class="github" href="https://github.com/@REPO@" aria-label="GitHub">
+        <svg width="21" height="21" viewBox="0 0 16 16" aria-hidden="true">
+          <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <div>
+      <a class="version" href="https://github.com/@REPO@/releases/tag/@TAG@"><span>@TAG@</span><small>Free &amp; open source</small></a>
+      <h1>Your spare iPhone,<br>now a <span>home hub<svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M5 13Q144 -2 294 9" stroke="#affc2e" fill="none" stroke-linecap="round" stroke-width="10"/></svg></span>.</h1>
+      <p class="lead">Use a jailbroken iPhone or iPad to control your Apple Home accessories from anywhere, without a VPN.</p>
+      <div class="actions">
+        <a class="add" href="sileo://source/@SOURCE@">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          Add to Sileo
+        </a>
+        <button id="copy" type="button" aria-live="polite">
+          <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2" stroke-linecap="round"/></g></svg>
+          <span>Copy source</span>
+        </button>
+      </div>
+      <code id="source">@SOURCE@</code>
+      <p id="help" role="status"></p>
+    </div>
+
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 460 460" fill="none">
+        <circle cx="230" cy="223" r="189" fill="#e9ddff"/>
+        <ellipse cx="227" cy="408" rx="106" ry="11" fill="#38213e" opacity=".14"/>
+        <g stroke="#211629" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="m74 71-32 52 28-4-9 37 53-68-33 9 15-30Z" fill="#affc2e"/>
+          <path d="M404 286q2 25 24 30-22 3-24 28-4-25-24-28 20-5 24-30Z" fill="#affc2e"/>
+          <path d="M378 41q2 19 18 23-16 3-18 21-4-18-18-21 14-4 18-23Z" fill="#fff"/>
+          <path d="M80 308q2 23 21 27-19 4-21 26-4-22-21-26 17-4 21-27Z" fill="#fff"/>
+          <path d="m378 149 18-24m-2 39 29-8M41 263l-20 1m27-17-23-13"/>
+        </g>
+      </svg>
+      <img src="CydiaIcon.png" alt="" width="480" height="480">
+    </div>
+  </main>
+
+  <section class="info" aria-label="Installation">
+    <div class="note">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2M9 10l2 2 4-4"/>
+      </svg>
+      <div>
+        <h2>Installing with Sileo</h2>
+        <p>Confirm the source, then search for <strong>FrankenHub</strong> and tap Get. Sileo picks the rootless or rootful package. The build targets iOS and iPadOS 16.2 or later.</p>
+      </div>
+    </div>
+    <div class="note">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m3 11 9-8 9 8m-16-1v9q0 2 2 2h10q2 0 2-2v-9M12 10v4m0 3h.01"/>
+      </svg>
+      <div>
+        <h2>Before you enable it</h2>
+        <p>FrankenHub starts off. Enabling it adds hub records to iCloud for each home you own without another hub. <a href="https://github.com/@REPO@#removing-it">Remove the hub</a> before uninstalling.</p>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <span>Based on <a href="https://github.com/phuanh004/homeroost">HomeRoost</a>. Independent of Apple.</span>
+    <a href="https://github.com/@REPO@/releases/tag/@TAG@">Download packages manually</a>
+  </footer>
+
+  <script>
+    const button = document.querySelector('#copy');
+    const source = document.querySelector('#source');
+    const label = button.querySelector('span');
+    const help = document.querySelector('#help');
+    let timer;
+    button.addEventListener('click', async () => {
+      clearTimeout(timer);
+      label.textContent = 'Copy source';
+      try {
+        await navigator.clipboard.writeText(source.textContent);
+        label.textContent = 'Copied!';
+        help.textContent = '';
+        timer = setTimeout(() => { label.textContent = 'Copy source'; }, 2200);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(source);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        help.textContent = 'Copy the address and paste it into Sileo → Sources → +.';
+      }
+    });
+  </script>
+</body>
+</html>
