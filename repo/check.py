@@ -8,6 +8,7 @@ import lzma
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import urllib.request
 
 from build import ARCHES, PACKAGE, URL
@@ -55,7 +56,11 @@ def check(source):
         assert len(deb) == int(fields["Size"])
         for algo in ("SHA256", "SHA512"):
             assert fields[algo] == hashlib.new(algo.lower(), deb).hexdigest()
-        actual = subprocess.check_output(["dpkg-deb", "--field", "-"], input=deb)
+        # Some dpkg-deb versions require a seekable input for archive size checks.
+        with tempfile.NamedTemporaryFile(suffix=".deb") as package:
+            package.write(deb)
+            package.flush()
+            actual = subprocess.check_output(["dpkg-deb", "--field", package.name])
         control = Parser().parsestr(actual.decode())
         for field in ("Package", "Architecture", "Version", "Depends"):
             assert fields[field] == control[field]
