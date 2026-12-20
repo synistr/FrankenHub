@@ -6,12 +6,11 @@
 
 Got a spare jailbroken iPhone or iPad lying around? FrankenHub turns it into an Apple Home hub, so you can control your accessories from the Home app over cellular. No port forwarding, no VPN.
 
-> **This is an early alpha.** An earlier build controlled lights over cellular on one arm64e iPhone running iOS 17.4.1 with a rootless jailbreak. These packages still need device testing, including the Settings pane and removal. An iOS update could break the tweak.
+> **This is an early alpha.** Tested on an iPhone XS running iOS 17.4.1 with a rootless jailbreak.
 
 ## Before you turn it on
 
 - **It touches every home you own that doesn't already have a hub.** There's no picker. It adds hub and Apple TV records that sync through iCloud, so everyone in those homes sees the hub's name, and you might get an Apple TV setup prompt or tile.
-- **It runs on Apple's private APIs**, which can change at any time. If something goes wrong you could end up with a dead hub in Home, so try it on a test home first, don't rely on it for anything critical, and keep another way to control your accessories.
 - **The device stays signed in to the owner's Apple Account**, so use one you trust. Keep it plugged in and on your home network. If it reboots, re-jailbreak it before counting on remote access.
 - **One hub tweak per device.** Others may use the same record IDs and clash.
 
