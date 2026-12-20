@@ -1,4 +1,8 @@
-# FrankenHub
+<p align="center">
+  <img src="assets/frankenhub.png" width="160" height="160" alt="FrankenHub mascot with a green face and a purple roof">
+</p>
+
+<h1 align="center">FrankenHub</h1>
 
 Use a spare jailbroken iPhone or iPad as an Apple Home hub. The goal is to control accessories from the Home app over cellular data, without opening a router port or connecting the controlling phone to a VPN.
 
